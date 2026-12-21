@@ -3,6 +3,8 @@ getter socket_path : String
 def initialize(@socket_path : String)
 end
 
+include CopyFile
+
 def execute(command : String, timeout : Time::Span = 30.seconds) : CommandResult
   UNIXSocket.open(@socket_path) do |socket|
     synchronize(socket)
