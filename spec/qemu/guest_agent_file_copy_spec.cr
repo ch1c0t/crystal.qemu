@@ -93,7 +93,7 @@ describe QEMU::GuestAgent do
         error = expect_raises(Exception) do
           QEMU::GuestAgent.new(path).copy_file(source.path, "/tmp/cmdd")
         end
-        error.message.should contain("wrote")
+        (error.message || "").should contain("wrote")
       end
       server.requests.should contain("guest-file-close")
       server.closed.should be_true
